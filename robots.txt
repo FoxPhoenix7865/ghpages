@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://foxphoenix7865.github.io/ghpages/sitemap.xml

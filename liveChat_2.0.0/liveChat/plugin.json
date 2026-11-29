@@ -1,0 +1,65 @@
+{
+	"name": "LiveChat",
+	"description": "This plugin connects a Publii site to the LiveChat Chat Widget and supports Preview Mode and Publii's Cookie Banner.",
+	"license": "GPL-3.0",
+	"author": "TidyCustoms",
+	"version": "2.0.0",
+	"scope": "site",
+	"minimumPubliiVersion": "0.45.0",
+	"usePluginSettingsView": false,
+	"messageInOptions": {
+		"type": "info",
+		"text": "This plugin connects your Publii site to the LiveChat Chat Widget. LiveChat uses cookies and similar browser storage to provide chat functionality. Cookie Banner integration can block the complete widget until the selected group is accepted. The widget is not included in Preview Mode unless you enable the preview option below."
+	},
+	"config": [
+		{
+			"name": "licenseNumber",
+			"label": "License number",
+			"note": "Required. Copy the numeric license number from the tracking code shown under Settings → Channels → Website in LiveChat.",
+			"group": "Account configuration",
+			"placeholder": "12345678",
+			"value": "",
+			"type": "text"
+		},
+		{
+			"name": "textFallback",
+			"label": "Fallback link text",
+			"note": "Plain text shown as a link to LiveChat when JavaScript is unavailable. The plugin creates and secures the link automatically; do not enter HTML.",
+			"group": "Theme integration",
+			"placeholder": "Chat with us",
+			"type": "text",
+			"value": "Chat with us"
+		},
+		{
+			"name": "previewMode",
+			"label": "Output widget in Preview Mode",
+			"note": "Enable this only when testing the integration. Preview visits can appear in LiveChat's customer traffic and reports.",
+			"group": "Theme integration",
+			"type": "checkbox",
+			"value": false
+		},
+		{
+			"name": "cookieBannerIntegration",
+			"label": "Require consent before loading",
+			"note": "When enabled, Publii blocks the complete LiveChat widget and its network requests until the selected Cookie Group is accepted.",
+			"group": "Cookie Banner integration",
+			"type": "checkbox",
+			"value": false
+		},
+		{
+			"name": "cookieBannerGroup",
+			"label": "Cookie Group ID",
+			"note": "Enter the Group ID from Site Settings → Privacy Settings → Cookie Groups. The Cookie Banner and its advanced configuration must be enabled, and the group must already exist. A group with the ID <code>livechat</code> is suitable when the widget has its own consent category. <a href='https://getpublii.com/docs/gdpr-cookie-banner-configuration.html#cookie-groups' target='_blank' rel='nofollow noopener noreferrer'>Cookie Banner documentation</a>.",
+			"group": "Cookie Banner integration",
+			"placeholder": "livechat",
+			"type": "text",
+			"value": "livechat",
+			"dependencies": [
+				{
+					"field": "cookieBannerIntegration",
+					"value": true
+				}
+			]
+		}
+	]
+}
